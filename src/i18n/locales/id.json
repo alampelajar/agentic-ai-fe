@@ -1333,7 +1333,18 @@
       "testNote": "Website Anda belum terbit: ini pesan yang dikirim saat mencoba.",
       "count_one": "{{count}} pesan",
       "count_other": "{{count}} pesan",
-      "refresh": "Muat ulang"
+      "refresh": "Muat ulang",
+      "wishesNote": "Ucapan dari tamu baru muncul di website setelah Anda menekan Tampilkan.",
+      "waiting": "Belum tampil di website",
+      "shown": "Tampil di website",
+      "show": "Tampilkan",
+      "hide": "Sembunyikan",
+      "showLabel": "Tampilkan ucapan dari {{name}} di website Anda",
+      "hideLabel": "Sembunyikan ucapan dari {{name}} dari website Anda",
+      "shownToast": "Ucapan sekarang tampil di website Anda.",
+      "hiddenToast": "Ucapan tidak lagi tampil di website Anda.",
+      "changeFailed": "Ucapan belum bisa diubah. Coba lagi.",
+      "guest": "tamu"
     },
     "share": {
       "title": "Kabarkan ke orang lain",

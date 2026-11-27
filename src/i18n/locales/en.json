@@ -1333,7 +1333,18 @@
       "testNote": "Your website is not published yet: these are messages sent while trying it out.",
       "count_one": "{{count}} message",
       "count_other": "{{count}} messages",
-      "refresh": "Refresh"
+      "refresh": "Refresh",
+      "wishesNote": "New wishes appear on your website only after you press Show.",
+      "waiting": "Not on your website yet",
+      "shown": "On your website",
+      "show": "Show",
+      "hide": "Hide",
+      "showLabel": "Show the wish from {{name}} on your website",
+      "hideLabel": "Hide the wish from {{name}} from your website",
+      "shownToast": "The wish now appears on your website.",
+      "hiddenToast": "The wish no longer appears on your website.",
+      "changeFailed": "The wish could not be changed. Try again.",
+      "guest": "a guest"
     },
     "share": {
       "title": "Tell people about it",
