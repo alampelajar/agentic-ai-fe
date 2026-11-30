@@ -519,10 +519,28 @@ export type SiteMessage = {
   at: string
   /** Sent to the preview, before the website was published. */
   test: boolean
+  /** A wish in a guest book, which the owner may show on the website. */
+  guestbook: boolean
+  /** The wish is shown on the website now. */
+  shown: boolean
 }
 
 export async function getSiteMessages(
   id: number
 ): Promise<{ messages: SiteMessage[]; test: boolean }> {
   return parse(await apiFetch(`/api/sites/${id}/messages`))
+}
+
+/** Shows a wish on the website's guest book, or hides it again. */
+export async function setSiteMessageShown(
+  id: number,
+  messageId: number,
+  shown: boolean
+): Promise<void> {
+  await parse(
+    await apiFetch(`/api/sites/${id}/messages/${messageId}/shown`, {
+      method: 'PUT',
+      ...json({ shown }),
+    })
+  )
 }

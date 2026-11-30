@@ -1,108 +1,126 @@
 # THIS MY WEBSITE — Frontend
 
-Frontend aplikasi **THIS MY WEBSITE** yang menyediakan antarmuka untuk menggunakan AI Agent, mengelola model AI, dan berinteraksi melalui chat.
+Aplikasi web untuk **membuat website dengan AI**. Seseorang menuliskan website yang ia
+inginkan, AI membuatnya (tampilan dan isinya), menampilkan hasilnya, lalu menerbitkannya
+ke sebuah alamat publik. Pengguna tidak pernah melihat kode atau istilah teknis.
+
+Repositori ini berisi antarmuka pengguna. Bagian lainnya:
+
+| Repositori | Isi |
+| --- | --- |
+| `agentic-ai-fe` (ini) | Aplikasi untuk pengguna: membuat, mengubah, dan menerbitkan website |
+| `agentic-ai-be` | API (Go), pekerja AI yang menulis website, pemeriksa build, dan penjalan website |
+| `admin-agentic-ai` | Konsol admin: pengguna, model AI, website, top-up kredit, log |
+
+Rencana dan semua keputusan produk ada di [`WEBSITE-BUILDER.md`](WEBSITE-BUILDER.md).
+Aturan tampilan ada di [`DESIGN.md`](DESIGN.md).
+
+## Fitur
+
+- Membuat website dari deskripsi: pertanyaan singkat, pilihan tampilan, ringkasan, lalu "Buat"
+- Melihat proses pembuatan dan hasilnya (tampilan komputer dan HP)
+- Meminta perubahan lewat kotak teks, kembali ke versi sebelumnya
+- Menambah foto dan logo, membaca pesan dari pengunjung, menampilkan ucapan buku tamu
+- Menerbitkan website ke alamatnya sendiri, lalu membagikannya (WhatsApp, kode QR)
+- Galeri website buatan orang lain yang bisa ditiru
+- Kredit: saldo, riwayat, dan top-up dengan bukti transfer
+- Akun: masuk dengan e-mail, kode e-mail, atau Google; pengaturan akun, tampilan, dan notifikasi
+- Panduan pengguna, termasuk halaman "Efek website"
+- Bahasa Indonesia dan Inggris, tema terang dan gelap
 
 ## Teknologi
 
-- React 19 dan TypeScript
-- Vite 8
-- Tailwind CSS 4 dan komponen UI berbasis Radix
-- TanStack Router, Query, dan Table
-- Zustand untuk state management
-- i18next dan react-i18next untuk bahasa antarmuka
-- React Hook Form dan Zod untuk formulir dan validasi
-- Vitest + Playwright untuk pengujian browser
+- React 19, TypeScript, Vite 8
+- Tailwind CSS 4 dengan komponen berbasis Radix (`src/components/ui`)
+- TanStack Router (rute dari file) dan TanStack Query
+- Zustand untuk state login
+- i18next untuk dua bahasa
+- React Hook Form dan Zod untuk formulir
+- Vitest dengan Playwright (Chromium) untuk pengujian di browser
 
-## Fitur utama
+## Susunan folder
 
-- Autentikasi pengguna, termasuk login dan registrasi
-- Halaman chat AI dengan pemilihan Agent dan Model
-- Pengelolaan Agent, provider, dan model AI yang tersedia bagi pengguna
-- Pengelolaan tugas dan riwayat percakapan
-- Pengaturan akun dan profil pengguna
-- Pilihan bahasa Indonesia dan Inggris
-- Tema tampilan terang dan gelap
+```
+src/
+  main.tsx              Titik awal aplikasi: router, query client, provider
+  routes/               Satu file per halaman (TanStack Router); hanya menghubungkan ke fitur
+    (auth)/             Masuk, daftar, lupa sandi, kode OTP
+    (errors)/           Halaman 401, 403, 404, 500, 503
+    _authenticated/     Halaman di dalam aplikasi (website, kredit, pengaturan, panduan)
+  routeTree.gen.ts      Dibuat otomatis oleh TanStack Router, jangan diubah manual
+  features/             Kode per fitur; tiap fitur punya index.tsx (halaman) dan bila perlu:
+                          components/  bagian tampilan fitur
+                          data/api.ts  panggilan ke backend
+                          hooks/       React hook milik fitur
+                          lib/         fungsi bantu milik fitur
+    sites/              Pembuat website (fitur utama)
+      setup-wizard/     Langkah sebelum membuat: pertanyaan, data usaha, tampilan, ringkasan
+      builder/          Layar setelah dibuat: percakapan, pratinjau, kode, perubahan
+    auth/               Masuk dan daftar
+    credits/            Saldo dan top-up kredit
+    settings/           Akun, tampilan, layar, notifikasi
+    docs/               Panduan pengguna dan "Efek website"
+    feedback/           Kirim saran dan laporan
+    overview/           Ringkasan website milik pengguna
+    profile/, errors/   Profil dan halaman galat
+  components/           Komponen yang dipakai banyak fitur
+    ui/                 Komponen dasar (Button, Dialog, Input, ...)
+    layout/             Kerangka aplikasi: sidebar, header, Main
+  lib/                  Fungsi bersama: sesi login, cookie, penanganan galat, utils
+    api/                Klien HTTP, alamat backend, akun, kode e-mail
+  stores/               State global (login)
+  context/              Provider tema, huruf, tata letak, pencarian
+  hooks/                Hook umum
+  i18n/                 Pengaturan bahasa dan teks (locales/en.json, locales/id.json)
+  styles/               CSS global dan warna tema (theme.css)
+  assets/               Logo dan ikon
+  test-utils/           Bantuan untuk pengujian
+scripts/                Pemeriksa aturan desain (check-design.mjs) dan pengujiannya
+deploy/                 Konfigurasi nginx untuk image Docker
+```
 
-> Fitur yang bisa digunakan bergantung pada endpoint dan konfigurasi backend yang sedang dijalankan.
+Aturan yang dipakai di seluruh kode:
 
-## Persyaratan
+- Halaman di `routes/` tipis; isinya ada di `features/<nama>/`.
+- Panggilan ke backend ada di `data/api.ts` milik fiturnya, atau `lib/api/` bila dipakai banyak fitur.
+- Setiap teks lewat `t()` dan ada di kedua file bahasa.
+- Berkas uji (`*.test.ts`, `*.test.tsx`) berada di sebelah berkas yang diuji.
 
-- Node.js versi yang kompatibel dengan Vite 8
-- npm
-- Backend THIS MY WEBSITE yang berjalan
-- Kredensial Google OAuth jika fitur Google Sign-In ingin digunakan
+## Menjalankan
 
-## Instalasi dan menjalankan
+Butuh Node.js dan npm, serta backend `agentic-ai-be` yang berjalan.
 
-1. Clone repo dan masuk ke direktorinya:
+```bash
+npm install
+cp .env.example .env      # Windows PowerShell: Copy-Item .env.example .env
+npm run dev               # http://localhost:5173
+```
 
-   ```bash
-   git clone https://github.com/alampelajar/agentic-ai-fe.git
-   cd agentic-ai-fe
-   ```
+Isi `.env`:
 
-2. Pasang dependency:
+| Variabel | Arti |
+| --- | --- |
+| `VITE_API_BASE_URL` | Alamat backend tanpa `/api`, misalnya `http://localhost:8081` |
+| `VITE_GOOGLE_CLIENT_ID` | Client ID Google, bila masuk dengan Google dipakai |
 
-   ```bash
-   npm install
-   ```
+Jangan menaruh kunci rahasia di variabel `VITE_`: nilainya terlihat di browser.
+Pastikan backend mengizinkan alamat frontend lewat pengaturan CORS-nya.
 
-3. Buat file konfigurasi lokal dari contoh:
-
-   **Windows PowerShell**
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-   **macOS/Linux**
-   ```bash
-   cp .env.example .env
-   ```
-
-4. Sesuaikan nilai di file `.env`:
-
-   ```env
-   VITE_API_BASE_URL=http://localhost:8081
-   VITE_GOOGLE_CLIENT_ID=
-   ```
-
-   `VITE_API_BASE_URL` adalah alamat root backend tanpa akhiran `/api`. Isi `VITE_GOOGLE_CLIENT_ID` jika Google Sign-In dikonfigurasi.
-
-5. Jalankan server pengembangan:
-
-   ```bash
-   npm run dev
-   ```
-
-   Buka URL lokal yang ditampilkan Vite di terminal (biasanya `http://localhost:5173`).
-
-## Perintah yang tersedia
+## Perintah
 
 | Perintah | Kegunaan |
 | --- | --- |
-| `npm run dev` | Menjalankan server pengembangan |
-| `npm run build` | Memeriksa TypeScript dan membuat build produksi |
-| `npm run preview` | Meninjau build produksi secara lokal |
-| `npm run lint` | Menjalankan ESLint |
-| `npm test` | Menjalankan pengujian Vitest di browser |
-| `npm run test:coverage` | Menjalankan pengujian beserta laporan cakupan |
+| `npm run dev` | Server pengembangan |
+| `npm run build` | Cek TypeScript dan build produksi ke `dist/` |
+| `npm run lint` | ESLint |
+| `npm test` | Semua pengujian di Chromium (tanpa jendela) |
+| `npm run design:check` | Cek aturan `DESIGN.md` pada perubahan dibanding `main` |
+| `npm run knip` | Cari file, export, dan paket yang tidak dipakai |
+| `npm run format` | Rapikan format dengan Prettier |
 
-## Integrasi backend
+Pengujian pertama kali butuh Chromium Playwright: `npm run test:browser:install`.
 
-Secara default, frontend mengirim request ke `http://localhost:8081`. Ubah `VITE_API_BASE_URL` di `.env` jika backend berjalan pada alamat lain, lalu mulai ulang server Vite.
+## Docker
 
-Pastikan backend mengizinkan origin frontend melalui konfigurasi CORS. Jangan memasukkan API key rahasia ke variabel frontend berawalan `VITE_`, karena nilainya akan ikut terekspos di browser.
-
-## Cloud Workspace dan Desktop Runtime
-
-- **Cloud Workspace** (menu Workspace) menyimpan proyek di server: membuka dan mengelola workspace, mengedit file, serta menjalankan test dan build lewat Cloud Execution Worker. Fitur ini **tidak memerlukan Local Agent Runner**. Menjalankan test dan build hanya aktif bila operator server mengaktifkannya.
-- **Desktop Runtime** adalah integrasi opsional yang memungkinkan THIS MY WEBSITE mengontrol aplikasi dan desktop di komputer lokal Anda (jendela, screenshot, interaksi yang disetujui). Integrasi ini membutuhkan Local Agent Runner yang berjalan di komputer Anda.
-- Hubungkan Desktop Runtime di **Settings → Integrasi → Desktop Runtime**: isi URL runner (default `http://127.0.0.1:8765`) dan bearer token (`LOCAL_RUNNER_TOKEN`), lalu tekan Hubungkan. Token hanya disimpan di memori tab browser dan tidak pernah ditulis ke penyimpanan. Panduan menjalankan runner dan pemecahan masalah ada di halaman itu serta di `docs/local-agent-runner.md` pada repositori backend.
-- Alamat lama `/settings/desktop` diarahkan ke halaman Integrasi.
-
-## Kontribusi
-
-1. Buat branch baru untuk perubahan.
-2. Jalankan `npm run lint` dan `npm run build`.
-3. Jalankan pengujian yang relevan.
-4. Ajukan pull request dengan ringkasan perubahan dan hasil pengujian.
+`Dockerfile` membuat build produksi dan menyajikannya dengan nginx
+(`deploy/nginx.conf`, `deploy/security-headers.conf`).

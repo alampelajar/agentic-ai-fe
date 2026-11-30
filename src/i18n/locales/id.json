@@ -27,7 +27,6 @@
   },
   "common": {
     "cancel": "Batal",
-    "delete": "Hapus",
     "close": "Tutup",
     "loading": "Memuat",
     "reset": "Atur Ulang",
@@ -160,22 +159,7 @@
     "description": "Atur akun Anda, tampilan aplikasi, dan email yang kami kirim."
   },
   "dataTable": {
-    "reset": "Atur Ulang",
-    "rowsPerPage": "Baris per halaman",
-    "firstPage": "Ke halaman pertama",
-    "previousPage": "Ke halaman sebelumnya",
-    "nextPage": "Ke halaman berikutnya",
-    "lastPage": "Ke halaman terakhir",
-    "selectedAnnouncement_one": "{{count}} {{entity}} dipilih. Toolbar aksi massal tersedia.",
-    "selectedAnnouncement_other": "{{count}} {{entity}} dipilih. Toolbar aksi massal tersedia.",
-    "clearSelection": "Hapus pilihan",
-    "clearSelectionHint": "Hapus pilihan (Escape)",
-    "noResults": "Tidak ada hasil.",
-    "clearFilters": "Hapus filter",
-    "view": "Tampilan",
-    "toggleColumns": "Atur kolom",
-    "selectAll": "Pilih semua",
-    "selectRow": "Pilih baris"
+    "noResults": "Tidak ada hasil."
   },
   "toggleNavigation": "Buka/tutup navigasi",
   "authLayout": {
@@ -770,8 +754,7 @@
       "doneTitle": "Selesai",
       "stepDone": "selesai",
       "stepFailed": "tidak berhasil",
-      "stepRunning": "sedang berjalan",
-      "buildingHelp": "Biasanya butuh 5 sampai 15 menit. Halaman ini boleh ditutup; pekerjaan tetap berjalan."
+      "stepRunning": "sedang berjalan"
     },
     "workspace": {
       "version": "Versi {{number}}",
@@ -995,7 +978,18 @@
       "testNote": "Website Anda belum terbit: ini pesan yang dikirim saat mencoba.",
       "count_one": "{{count}} pesan",
       "count_other": "{{count}} pesan",
-      "refresh": "Muat ulang"
+      "refresh": "Muat ulang",
+      "wishesNote": "Ucapan dari tamu baru muncul di website setelah Anda menekan Tampilkan.",
+      "waiting": "Belum tampil di website",
+      "shown": "Tampil di website",
+      "show": "Tampilkan",
+      "hide": "Sembunyikan",
+      "showLabel": "Tampilkan ucapan dari {{name}} di website Anda",
+      "hideLabel": "Sembunyikan ucapan dari {{name}} dari website Anda",
+      "shownToast": "Ucapan sekarang tampil di website Anda.",
+      "hiddenToast": "Ucapan tidak lagi tampil di website Anda.",
+      "changeFailed": "Ucapan belum bisa diubah. Coba lagi.",
+      "guest": "tamu"
     },
     "share": {
       "title": "Kabarkan ke orang lain",
@@ -1269,9 +1263,7 @@
         },
         {
           "title": "Hukum yang berlaku",
-          "body": [
-            "Aturan ini tunduk pada hukum Republik Indonesia."
-          ]
+          "body": ["Aturan ini tunduk pada hukum Republik Indonesia."]
         },
         {
           "title": "Hubungi kami",
@@ -1377,46 +1369,28 @@
         "marquee": {
           "name": "Tulisan berjalan",
           "what": "Satu baris tulisan bergeser terus di layar, seperti papan tulisan di masjid atau berita di bawah layar TV.",
-          "aka": [
-            "Running text",
-            "Marquee",
-            "Ticker",
-            "News ticker"
-          ],
+          "aka": ["Running text", "Marquee", "Ticker", "News ticker"],
           "goodFor": "layanan, promo, jam buka, atau pesan singkat.",
           "example": "Tambahkan tulisan berjalan di bawah judul utama berisi: Roti segar setiap pagi • Bisa pesan antar • Buka setiap hari."
         },
         "reveal": {
           "name": "Muncul saat digulir",
           "what": "Bagian halaman muncul pelan-pelan saat pengunjung menggulir ke bawah.",
-          "aka": [
-            "Fade in",
-            "Scroll reveal",
-            "Animate on scroll"
-          ],
+          "aka": ["Fade in", "Scroll reveal", "Animate on scroll"],
           "goodFor": "membuat halaman yang panjang terasa hidup.",
           "example": "Buat setiap bagian halaman muncul pelan-pelan saat pengunjung menggulir ke bawah."
         },
         "stagger": {
           "name": "Muncul satu per satu",
           "what": "Sekumpulan kartu atau foto muncul bergantian, tidak sekaligus.",
-          "aka": [
-            "Stagger",
-            "Sequential animation",
-            "Cascade"
-          ],
+          "aka": ["Stagger", "Sequential animation", "Cascade"],
           "goodFor": "daftar layanan, produk, atau foto.",
           "example": "Buat daftar layanan muncul satu per satu."
         },
         "countUp": {
           "name": "Angka yang menghitung",
           "what": "Angka naik dari nol sampai jumlah sebenarnya saat terlihat di layar.",
-          "aka": [
-            "Counter",
-            "Count up",
-            "Number animation",
-            "Stats counter"
-          ],
+          "aka": ["Counter", "Count up", "Number animation", "Stats counter"],
           "goodFor": "angka yang Anda tahu, misalnya lama usaha atau jumlah pelanggan. Hanya angka dari Anda yang ditampilkan.",
           "example": "Tampilkan \"250 pelanggan puas\" dan \"10 tahun pengalaman\" sebagai angka yang menghitung naik."
         },
@@ -1435,78 +1409,49 @@
         "parallax": {
           "name": "Gambar bergerak lebih lambat",
           "what": "Gambar di belakang tulisan bergerak lebih lambat dari halaman, jadi halaman terasa dalam. Gulir di dalam kotak untuk mencoba.",
-          "aka": [
-            "Parallax",
-            "Parallax scrolling",
-            "Depth effect"
-          ],
+          "aka": ["Parallax", "Parallax scrolling", "Depth effect"],
           "goodFor": "foto besar tempat usaha, produk, atau acara Anda.",
           "example": "Buat foto besar di bagian atas bergerak lebih lambat dari halaman saat digulir."
         },
         "lift": {
           "name": "Kartu yang terangkat",
           "what": "Kartu sedikit naik saat disentuh penunjuk. Arahkan penunjuk ke kartu untuk mencoba.",
-          "aka": [
-            "Hover effect",
-            "Lift on hover",
-            "Hover card"
-          ],
+          "aka": ["Hover effect", "Lift on hover", "Hover card"],
           "goodFor": "produk, paket, atau menu yang bisa diklik.",
           "example": "Buat kartu produk sedikit naik saat disentuh penunjuk."
         },
         "float": {
           "name": "Hiasan melayang",
           "what": "Hiasan kecil naik turun pelan, seperti sedang melayang.",
-          "aka": [
-            "Floating animation",
-            "Bobbing",
-            "Float"
-          ],
+          "aka": ["Floating animation", "Bobbing", "Float"],
           "goodFor": "undangan, acara anak, dan website yang ceria.",
           "example": "Tambahkan hiasan kecil yang melayang di samping judul utama."
         },
         "countdown": {
           "name": "Hitung mundur",
           "what": "Menunjukkan sisa hari, jam, menit, dan detik sampai suatu tanggal.",
-          "aka": [
-            "Countdown timer",
-            "Event countdown",
-            "Timer"
-          ],
+          "aka": ["Countdown timer", "Event countdown", "Timer"],
           "goodFor": "pernikahan, acara, peluncuran, dan promo yang ada batas waktunya.",
           "example": "Tambahkan hitung mundur ke hari pernikahan, 14 Februari 2027 pukul 10.00."
         },
         "typewriter": {
           "name": "Tulisan seperti diketik",
           "what": "Satu kalimat pendek muncul huruf demi huruf, seperti sedang diketik.",
-          "aka": [
-            "Typewriter",
-            "Typing effect",
-            "Typing animation"
-          ],
+          "aka": ["Typewriter", "Typing effect", "Typing animation"],
           "goodFor": "satu kalimat pendek di bawah judul utama, atau salam singkat.",
           "example": "Buat kalimat di bawah judul utama muncul seperti sedang diketik."
         },
         "slideshow": {
           "name": "Foto bergeser sendiri",
           "what": "Foto Anda tampil satu per satu dan berganti sendiri. Pengunjung juga bisa menggesernya dengan jari.",
-          "aka": [
-            "Slider",
-            "Carousel",
-            "Slideshow",
-            "Image slider"
-          ],
+          "aka": ["Slider", "Carousel", "Slideshow", "Image slider"],
           "goodFor": "foto produk, tempat usaha, atau acara Anda. Butuh paling sedikit dua foto Anda.",
           "example": "Tampilkan foto-foto saya satu per satu, berganti sendiri, di halaman depan."
         },
         "whatsapp": {
           "name": "Tombol WhatsApp melayang",
           "what": "Tombol WhatsApp bulat selalu ada di pojok bawah setiap halaman, jadi pengunjung bisa chat Anda kapan saja.",
-          "aka": [
-            "Floating WhatsApp button",
-            "Sticky button",
-            "Chat button"
-          ],
+          "aka": ["Floating WhatsApp button", "Sticky button", "Chat button"],
           "goodFor": "toko, jasa, dan siapa saja yang menerima pesanan lewat chat. Butuh nomor WhatsApp Anda.",
           "example": "Tambahkan tombol WhatsApp melayang dengan pesan: Halo, saya mau pesan."
         },
@@ -1525,12 +1470,7 @@
         "confetti": {
           "name": "Hujan kelopak bunga",
           "what": "Kelopak bunga, potongan kertas, atau hati jatuh pelan di atas halaman, sekali saat halaman dibuka.",
-          "aka": [
-            "Confetti",
-            "Falling petals",
-            "Petal rain",
-            "Particles"
-          ],
+          "aka": ["Confetti", "Falling petals", "Petal rain", "Particles"],
           "goodFor": "pernikahan, ulang tahun, dan perayaan lainnya.",
           "example": "Buat kelopak bunga berjatuhan sekali saat undangan dibuka."
         }
@@ -1544,37 +1484,21 @@
         ],
         "revealTitle": "Cerita kami",
         "revealText": "Bagian ini muncul pelan saat terlihat.",
-        "stagger": [
-          "Roti",
-          "Kue",
-          "Pesanan"
-        ],
+        "stagger": ["Roti", "Kue", "Pesanan"],
         "countUpLabel": "pelanggan puas",
         "rotatingLead": "Kami membuat",
-        "rotatingWords": [
-          "roti",
-          "kue",
-          "pesanan"
-        ],
+        "rotatingWords": ["roti", "kue", "pesanan"],
         "parallaxLabel": "Contoh gambar bergerak lebih lambat. Gulir di dalam kotak ini.",
         "parallaxText": "Gulir di dalam kotak ini",
         "parallaxText2": "Lingkarannya bergerak lebih lambat",
-        "lift": [
-          "Dasar",
-          "Plus",
-          "Lengkap"
-        ],
+        "lift": ["Dasar", "Plus", "Lengkap"],
         "floatText": "Anda diundang",
         "days": "hari",
         "hours": "jam",
         "minutes": "menit",
         "seconds": "detik",
         "typewriter": "Roti segar, langsung dari oven.",
-        "slideshow": [
-          "Foto 1",
-          "Foto 2",
-          "Foto 3"
-        ],
+        "slideshow": ["Foto 1", "Foto 2", "Foto 3"],
         "whatsapp": "Chat",
         "confetti": "Selamat ulang tahun!",
         "coverLabel": "Undangan Pernikahan",
