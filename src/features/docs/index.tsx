@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { Link, Outlet } from '@tanstack/react-router'
 import {
   BookOpen,
@@ -120,11 +121,45 @@ export function DocPage({ doc }: { doc: DocKey }) {
           </h3>
           {section.body.map((paragraph) => (
             <p key={paragraph} className='text-sm leading-6'>
-              {paragraph}
+              <LinkedText
+                text={paragraph}
+                name={t('feedback')}
+                to='/feedback'
+              />
             </p>
           ))}
         </section>
       ))}
     </article>
   )
+}
+
+/**
+ * A paragraph in which every mention of a page's menu name ("Feedback / Saran")
+ * becomes a link to that page, so the guides need no link markup in their texts.
+ */
+function LinkedText({
+  text,
+  name,
+  to,
+}: {
+  text: string
+  name: string
+  to: '/feedback'
+}) {
+  if (!name || !text.includes(name)) return text
+  const parts = text.split(name)
+  return parts.map((part, index) => (
+    <Fragment key={index}>
+      {part}
+      {index < parts.length - 1 ? (
+        <Link
+          to={to}
+          className='rounded-sm font-medium text-primary underline underline-offset-4 transition-colors hover:text-primary/80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
+        >
+          {name}
+        </Link>
+      ) : null}
+    </Fragment>
+  ))
 }
