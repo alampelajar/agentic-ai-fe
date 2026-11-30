@@ -1,6 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { SubscriptionPremium } from '@/features/subscription'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
+// The subscription page was removed; credits are bought on the top-up page.
 export const Route = createFileRoute('/_authenticated/subscription-premium')({
-  component: SubscriptionPremium,
+  beforeLoad: () => {
+    throw redirect({ to: '/credits', replace: true })
+  },
 })

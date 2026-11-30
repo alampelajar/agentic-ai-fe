@@ -136,7 +136,6 @@
     }
   },
   "navigation": {
-    "upgradeToPro": "Upgrade ke Pro",
     "billing": "Tagihan",
     "signOut": "Keluar",
     "profile": "Profil",
@@ -713,58 +712,6 @@
     "disconnected": "GitHub diputuskan.",
     "denied": "Akses GitHub tidak disetujui.",
     "error": "GitHub tidak dapat dihubungkan. Silakan coba lagi."
-  },
-  "subscriptionPage": {
-    "eyebrow": "Langganan",
-    "title": "Subscription & Premium",
-    "subtitle": "Lihat contoh paket dan fitur langganan. Halaman ini masih berupa tampilan demo.",
-    "demoBadge": "Demo · Belum aktif",
-    "stats": {
-      "plans": "Paket tersedia",
-      "active": "Langganan aktif",
-      "revenue": "Pendapatan"
-    },
-    "choosePlan": "Pilih paket",
-    "choosePlanDescription": "Harga dan fitur di bawah hanya contoh untuk rancangan antarmuka.",
-    "recommended": "Rekomendasi",
-    "currentPlan": "Paket saat ini",
-    "plans": {
-      "free": {
-        "name": "Free",
-        "period": "selamanya",
-        "description": "Untuk mulai mencoba THIS MY WEBSITE.",
-        "features": {
-          "0": "Akses fitur dasar",
-          "1": "Model AI gratis",
-          "2": "Tanpa biaya langganan"
-        }
-      },
-      "pro": {
-        "name": "Pro",
-        "period": "/ bulan",
-        "description": "Untuk penggunaan AI yang lebih intensif.",
-        "features": {
-          "0": "Akses model pilihan",
-          "1": "Batas penggunaan lebih tinggi",
-          "2": "Dukungan prioritas"
-        }
-      },
-      "premium": {
-        "name": "Premium",
-        "period": "/ bulan",
-        "description": "Untuk pengguna yang membutuhkan kemampuan lebih lengkap.",
-        "features": {
-          "0": "Akses model premium",
-          "1": "Batas penggunaan tertinggi",
-          "2": "Fitur eksklusif"
-        }
-      }
-    },
-    "notice": {
-      "title": "Fitur belum bisa digunakan",
-      "description": "Pembelian langganan belum tersedia. Fitur ini akan diaktifkan pada pembaruan berikutnya."
-    },
-    "footnote": "Catatan: halaman ini hanya mockup. Belum ada pembayaran, transaksi, atau aktivasi langganan otomatis."
   },
   "configDrawer": {
     "open": "Buka pengaturan tema",
