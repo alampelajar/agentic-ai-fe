@@ -68,9 +68,14 @@ export function ProfileDropdown() {
   if (!user) {
     return (
       <Button size='sm' asChild>
-        <Link to='/sign-in' search={{ redirect: currentPage() }}>
+        <Link
+          to='/sign-in'
+          search={{ redirect: currentPage() }}
+          aria-label={t('navigation.signIn')}
+        >
           <LogIn className='size-4' />
-          {t('navigation.signIn')}
+          {/* Only the icon on a phone: the word does not fit beside the other buttons. */}
+          <span className='hidden sm:inline'>{t('navigation.signIn')}</span>
         </Link>
       </Button>
     )
