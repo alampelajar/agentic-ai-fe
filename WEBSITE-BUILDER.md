@@ -868,7 +868,10 @@ health, combos, the agent plan and the full audit log, the AI Tasks routes and t
 integration, with every function only they used (about 19,600 lines; the website
 builder's own model calls, workspace storage and site builds are untouched), and the
 Local Runner (`cmd/local-runner`); in the person's app the AI Tasks page, Integrations
-and the Desktop Runtime. Their database tables stay, with their data. Only the agent
+and the Desktop Runtime. *Changed 2026-11-30 (owner):* their tables were dropped too, with
+their data and their models (AI tasks and messages, tool activities and approvals, skills,
+memory, delegations, combos, GitHub connections, designs), after a backup; the 150 test
+accounts left by automatic tests were purged the same day. Only the agent
 list (`/api/admin/agent-catalog`) is still served from `routes_admin_features.go`.
 *Changed 2026-11-24 (owner):* Integrations (GitHub, the Desktop Runtime) left the
 Settings menu; the page stays reachable by its address. Display and Notifications
@@ -880,5 +883,5 @@ publish, publish the newer version, rename, change address, take offline, delete
 gallery switch, and the builds in progress; this closes the gap of section 11, rule 8.
 
 Done: the "Pesan" view of form answers per site (section 17), and removing Tasks and
-the GitHub integration (2026-11-30). The tables of removed features stay.
+the GitHub integration (2026-11-30). The tables of removed features were dropped the same day.
 
