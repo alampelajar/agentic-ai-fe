@@ -4,10 +4,10 @@ import {
   BadgeCheck,
   Bell,
   ChevronsUpDown,
+  Coins,
   CreditCard,
   LogIn,
   LogOut,
-  Sparkles,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/auth-store'
@@ -149,9 +149,9 @@ export function NavUser() {
               {/* Upgrade */}
               <DropdownMenuGroup>
                 <DropdownMenuItem asChild>
-                  <Link to='/subscription-premium'>
-                    <Sparkles />
-                    {t('navigation.upgradeToPro')}
+                  <Link to='/credits'>
+                    <Coins />
+                    {t('creditsMenu')}
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuGroup>

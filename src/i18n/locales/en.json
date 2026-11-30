@@ -136,7 +136,6 @@
     }
   },
   "navigation": {
-    "upgradeToPro": "Upgrade to Pro",
     "billing": "Billing",
     "signOut": "Sign out",
     "profile": "Profile",
@@ -718,58 +717,6 @@
     "disconnected": "GitHub disconnected.",
     "denied": "GitHub access was not approved.",
     "error": "Could not connect GitHub. Please try again."
-  },
-  "subscriptionPage": {
-    "eyebrow": "Subscription",
-    "title": "Subscription & Premium",
-    "subtitle": "See the example plans and subscription features. This page is still a demo.",
-    "demoBadge": "Demo · Not active yet",
-    "stats": {
-      "plans": "Available plans",
-      "active": "Active subscription",
-      "revenue": "Revenue"
-    },
-    "choosePlan": "Choose plan",
-    "choosePlanDescription": "The prices and features below are only examples for the interface design.",
-    "recommended": "Recommended",
-    "currentPlan": "Current plan",
-    "plans": {
-      "free": {
-        "name": "Free",
-        "period": "forever",
-        "description": "To start trying THIS MY WEBSITE.",
-        "features": {
-          "0": "Basic features",
-          "1": "Free AI models",
-          "2": "No subscription fee"
-        }
-      },
-      "pro": {
-        "name": "Pro",
-        "period": "/ month",
-        "description": "For heavier AI use.",
-        "features": {
-          "0": "Selected models",
-          "1": "Higher usage limits",
-          "2": "Priority support"
-        }
-      },
-      "premium": {
-        "name": "Premium",
-        "period": "/ month",
-        "description": "For users who need the most complete abilities.",
-        "features": {
-          "0": "Premium models",
-          "1": "Highest usage limits",
-          "2": "Exclusive features"
-        }
-      }
-    },
-    "notice": {
-      "title": "This feature cannot be used yet",
-      "description": "Buying a subscription is not available yet. It will be switched on in a later update."
-    },
-    "footnote": "Note: this page is only a mockup. There are no payments, transactions or automatic subscription activation yet."
   },
   "configDrawer": {
     "open": "Open theme settings",
