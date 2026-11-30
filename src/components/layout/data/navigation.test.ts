@@ -1,7 +1,6 @@
 import en from '@/i18n/locales/en.json'
 import id from '@/i18n/locales/id.json'
 import routeTree from '@/routeTree.gen.ts?raw'
-import desktopRoute from '@/routes/_authenticated/settings/desktop.tsx?raw'
 import { describe, expect, it } from 'vitest'
 import { sidebarData } from './sidebar-data'
 
@@ -32,15 +31,17 @@ describe('main navigation', () => {
       expect(label).not.toMatch(/local ?(agent )?runner/i)
   })
 
-  // Integrations (GitHub, the Desktop Runtime) are for programmers: the menu
-  // leaves them out, and their page stays reachable only by its address.
-  it('does not show Integrations to people who only make websites', () => {
-    const settings = entries.find((entry) => entry.title === 'settings')
-    const integrations = settings?.items?.find(
-      (entry) => entry.title === 'integrationsMenu'
-    )
-    expect(integrations).toBeUndefined()
-    expect(knownPaths.has('/settings/integrations')).toBe(true)
+  // Integrations (GitHub, the Desktop Runtime) and the AI tasks page were removed on
+  // 2026-11-30: no menu, no address.
+  it('has no Integrations, Desktop or Tasks page any more', () => {
+    for (const path of [
+      '/settings/integrations',
+      '/settings/desktop',
+      '/tasks',
+      '/paid-models',
+    ]) {
+      expect(knownPaths.has(path), path).toBe(false)
+    }
   })
 
   it('keeps the website builder, the overview and the settings pages', () => {
@@ -97,11 +98,7 @@ describe('main navigation', () => {
   })
 
   it('has text in both languages for the menus of the cloud-first experience', () => {
-    for (const title of [
-      'sitesMenu',
-      'aiOverview',
-      'settings',
-    ]) {
+    for (const title of ['sitesMenu', 'aiOverview', 'settings']) {
       expect(
         entries.some((entry) => entry.title === title),
         title
@@ -109,13 +106,5 @@ describe('main navigation', () => {
       expect(en[title as keyof typeof en], `${title} (en)`).toBeTruthy()
       expect(id[title as keyof typeof id], `${title} (id)`).toBeTruthy()
     }
-  })
-})
-
-describe('the old Desktop Access address', () => {
-  it('still exists, and sends the user on to Integrations instead of breaking', () => {
-    expect(knownPaths.has('/settings/desktop')).toBe(true)
-    expect(desktopRoute).toContain("redirect({ to: '/settings/integrations'")
-    expect(knownPaths.has('/settings/integrations')).toBe(true)
   })
 })

@@ -8,102 +8,8 @@
   "appearance": "Appearance",
   "notifications": "Notifications",
   "display": "Display",
-  "documentation": "Documentation",
   "completed": "Completed",
   "done": "Done",
-  "tasksPage": {
-    "title": "AI Tasks",
-    "subtitle": "Manage and monitor tasks executed by AI Agents.",
-    "searchPlaceholder": "Filter by title or ID...",
-    "task": "Task",
-    "titleColumn": "Title",
-    "status": "Status",
-    "priority": "Priority",
-    "noResults": "No results.",
-    "statuses": {
-      "backlog": "Backlog",
-      "todo": "Todo",
-      "in progress": "In Progress",
-      "done": "Done",
-      "canceled": "Canceled"
-    },
-    "priorities": {
-      "low": "Low",
-      "medium": "Medium",
-      "high": "High",
-      "critical": "Critical"
-    },
-    "openMenu": "Open menu",
-    "edit": "Edit",
-    "makeCopy": "Make a copy",
-    "favorite": "Favorite",
-    "labels": "Labels",
-    "delete": "Delete",
-    "bulk": {
-      "updateStatus": "Update status",
-      "updatePriority": "Update priority",
-      "exportTasks": "Export tasks",
-      "exporting": "Exporting tasks...",
-      "statusUpdated": "Status updated to \"{{status}}\" for {{count}} tasks.",
-      "priorityUpdated": "Priority updated to \"{{priority}}\" for {{count}} tasks.",
-      "exported": "Exported {{count}} tasks to CSV.",
-      "error": "Error",
-      "deleteSelected": "Delete selected tasks"
-    },
-    "deleteTitle": "Delete this task: {{id}}?",
-    "deleteDescription": "You are about to delete a task with the ID",
-    "deleteWarning": "This action cannot be undone.",
-    "updateTask": "Update Task",
-    "createTask": "Create Task",
-    "updateDescription": "Update the task by providing necessary info.",
-    "createDescription": "Add a new task by providing necessary info.",
-    "saveInstruction": "Click save when you're done.",
-    "titleField": "Title",
-    "titlePlaceholder": "Enter a title",
-    "selectStatus": "Select status",
-    "labelsList": {
-      "documentation": "Documentation",
-      "feature": "Feature",
-      "bug": "Bug"
-    },
-    "close": "Close",
-    "saveChanges": "Save changes",
-    "validation": {
-      "title": "Title is required.",
-      "status": "Please select a status.",
-      "label": "Please select a label.",
-      "priority": "Please choose a priority."
-    },
-    "import": {
-      "title": "Import Tasks",
-      "description": "Import tasks quickly from a CSV file.",
-      "file": "File",
-      "close": "Close",
-      "import": "Import",
-      "validationRequired": "Please upload a file.",
-      "validationFormat": "Please upload a CSV file.",
-      "success": "You have imported the following file:"
-    },
-    "loading": "Loading tasks...",
-    "retry": "Try again",
-    "saving": "Saving...",
-    "saveError": "Failed to save task.",
-    "openChat": "Open chat",
-    "multiDelete": {
-      "typeToConfirm": "Type \"{{word}}\" to confirm.",
-      "deleting": "Deleting tasks...",
-      "deleted_one": "Deleted {{count}} task",
-      "deleted_other": "Deleted {{count}} tasks",
-      "error": "The tasks could not be deleted.",
-      "title_one": "Delete {{count}} task",
-      "title_other": "Delete {{count}} tasks",
-      "question": "Are you sure you want to delete the selected tasks?",
-      "cannotUndo": "This action cannot be undone.",
-      "confirmLabel": "Confirm by typing \"{{word}}\":",
-      "warningTitle": "Warning!",
-      "warning": "Please be careful, this cannot be rolled back."
-    }
-  },
   "overviewPage": {
     "title": "Overview",
     "subtitle": "All your websites on one page.",
@@ -497,189 +403,6 @@
       "masalah_terselesaikan": "Problem solved"
     }
   },
-  "integrationsMenu": "Integrations",
-  "desktopRuntime": {
-    "pageTitle": "Integrations",
-    "pageSubtitle": "Optional connections to tools outside the cloud. Nothing here is needed to use Cloud Workspaces.",
-    "title": "Desktop Runtime",
-    "optional": "Optional",
-    "summary": "Desktop Runtime is an optional integration that lets THIS MY WEBSITE control applications and the desktop on your local computer. It is not needed to use Cloud Workspaces.",
-    "compare": {
-      "cloud": {
-        "title": "Cloud Workspace",
-        "items": [
-          "Open and manage workspaces",
-          "Edit code files",
-          "Run tests and builds through the Cloud Execution Worker",
-          "Needs no Local Agent Runner"
-        ]
-      },
-      "desktop": {
-        "title": "Desktop Runtime",
-        "items": [
-          "Reach your local desktop",
-          "Control applications and windows on your computer",
-          "Take screenshots or interact with the desktop",
-          "Needs the Local Agent Runner running on your computer"
-        ]
-      }
-    },
-    "connection": {
-      "title": "Connection",
-      "url": "Runner URL",
-      "token": "Bearer token",
-      "tokenPlaceholder": "The value of LOCAL_RUNNER_TOKEN",
-      "tokenNote": "The token is kept in this browser tab only and is forgotten when you reload or disconnect. Every write, command and desktop action still asks for your approval.",
-      "connect": "Connect",
-      "reconnect": "Reconnect",
-      "connecting": "Connecting...",
-      "disconnect": "Disconnect",
-      "connected": "Connected",
-      "notConnected": "Not connected",
-      "device": "Computer",
-      "desktopControl": "Desktop control",
-      "desktopStates": {
-        "available": "Available",
-        "disabled": "Switched off on the runner",
-        "unknown": "Not checked"
-      },
-      "stopped": "Stopped. Connect again to use it."
-    },
-    "problems": {
-      "missing-credentials": "Enter the runner URL and the bearer token.",
-      "unreachable": "Nothing answered at this URL. Check that the Local Agent Runner is running and that the address is right.",
-      "unauthorized": "The runner is running but refused the token. Check LOCAL_RUNNER_TOKEN.",
-      "http-error": "The runner answered with an error: {{detail}}",
-      "unknown": "The connection failed. {{detail}}"
-    },
-    "localFolders": {
-      "title": "Local project folders (advanced)",
-      "description": "Folders registered on the runner, used only by its own file and terminal tools. Cloud Workspaces do not use them.",
-      "select": "Local folder",
-      "none": "The runner is connected but has no registered folders. Add them with LOCAL_RUNNER_WORKSPACES_JSON and reconnect.",
-      "clone": "Clone a public GitHub repository",
-      "cloneButton": "Clone",
-      "cloning": "Cloning...",
-      "notConnected": "Connect the runner first.",
-      "cloned": "Added {{name}}.",
-      "cloneFailed": "Cloning failed: {{detail}}"
-    },
-    "guide": {
-      "title": "Set up the Desktop Runtime",
-      "intro": "The runner is a small program that runs on your Windows computer and only listens on that computer. Start it from the backend project:",
-      "step1": "Choose a long random secret and keep it private. This is your bearer token.",
-      "step2": "Set the settings, then start the runner:",
-      "step3": "Turn on desktop control only if you want it, with Python 3.11 and the desktop requirements installed:",
-      "step4": "Enter the URL and the token above and press Connect.",
-      "docs": "More detail is in docs/local-agent-runner.md in the backend project."
-    },
-    "troubleshooting": {
-      "title": "If it does not connect",
-      "items": [
-        "\"Nothing answered\": start the runner and check the address and port (default 127.0.0.1:8765).",
-        "\"Refused the token\": use exactly the value you set in LOCAL_RUNNER_TOKEN.",
-        "Connected but the browser blocks it: add this site's address to LOCAL_RUNNER_ALLOWED_ORIGINS and restart the runner.",
-        "\"Switched off on the runner\": set LOCAL_RUNNER_DESKTOP_ENABLED=true and configure the Python sidecar.",
-        "Emergency Stop in a dialog stops desktop actions at once; connect again afterwards."
-      ]
-    },
-    "panels": {
-      "heading": "Desktop control",
-      "description": "Observe the Windows desktop (windows, screenshot, UI elements) and request interactions. Observation runs directly; every focus change, click, typing, hotkey or scroll needs its own approval.",
-      "connectFirst": "Connect the Desktop Runtime above to use desktop control.",
-      "unavailable": "Desktop control is switched off on the runner, so there is nothing to show here.",
-      "requestFailed": "The Desktop Runtime request failed.",
-      "noScreenshotData": "No screenshot is available.",
-      "chooseWindowFirst": "Choose a window first.",
-      "unknown": "Unknown",
-      "noId": "no id",
-      "handle": "handle {{handle}}",
-      "stopped": "Desktop Runtime stopped.",
-      "windowsTitle": "Open windows",
-      "windowsDescription": "Read-only window details from Windows UI Automation.",
-      "loadingWindows": "Loading windows…",
-      "noWindows": "No windows loaded.",
-      "refreshWindows": "Refresh windows",
-      "inspectWindow": "Inspect selected window",
-      "screenshotTitle": "Screenshot",
-      "screenshotDescription": "Taken only when you ask for it; the runner does not keep it.",
-      "screenshotAlt": "Desktop screenshot",
-      "noScreenshot": "No screenshot taken.",
-      "takeScreenshot": "Take screenshot",
-      "stop": "Stop"
-    },
-    "interaction": {
-      "title": "Desktop interaction approval",
-      "description": "Every action that changes something needs its own approval. Approving an action also reserves the desktop for that agent until you release control or use Emergency stop.",
-      "fields": {
-        "agent": "Agent",
-        "action": "Action",
-        "targetWindow": "Target window",
-        "targetWindowPlaceholder": "Exact title or window handle",
-        "reason": "Reason",
-        "controlToClick": "Control to click",
-        "controlToScroll": "Control to scroll (optional)",
-        "findHow": "Choose how to find it",
-        "windowItself": "The window itself",
-        "byName": "By name",
-        "byAutomationId": "By automation ID",
-        "byControlType": "By control type",
-        "controlValue": "Control value",
-        "controlValuePlaceholder": "For example Save, 15 or Edit",
-        "direction": "Direction",
-        "lines": "Lines (1 to 20)",
-        "text": "Text",
-        "hotkey": "Allowlisted hotkey",
-        "hotkeyPlaceholder": "CTRL+A, CTRL+S, ESC",
-        "textPlaceholder": "Text is sent only after approval"
-      },
-      "actions": {
-        "focusWindow": "Focus window",
-        "click": "Click",
-        "doubleClick": "Double click",
-        "scroll": "Scroll",
-        "type": "Type",
-        "hotkey": "Hotkey"
-      },
-      "directions": {
-        "down": "Down",
-        "up": "Up",
-        "left": "Left",
-        "right": "Right"
-      },
-      "buttons": {
-        "request": "Request approval",
-        "emergency": "Emergency stop",
-        "release": "Release desktop control"
-      },
-      "dialog": {
-        "label": "Desktop action approval",
-        "required": "Approval required",
-        "requests": "{{agent}} requests",
-        "denyAction": "Deny action",
-        "allowOnce": "Allow once",
-        "deny": "Deny"
-      },
-      "activity": "Activity",
-      "noActivity": "No desktop actions yet.",
-      "log": {
-        "expired": "Approval expired: {{action}}",
-        "requested": "Approval requested: {{action}}",
-        "approved": "Approved {{action}} ({{mode}})",
-        "failed": "Approval failed: {{message}}",
-        "denied": "Denied {{action}}",
-        "emergency": "Emergency stop: queue cancelled and permission revoked.",
-        "released": "Desktop control released."
-      },
-      "toast": {
-        "failed": "Desktop action failed.",
-        "expired": "Approval expired. Request a new one to continue.",
-        "emergency": "Emergency stop activated."
-      }
-    },
-    "chat": {},
-    "chatApproval": {}
-  },
   "emailOtp": {
     "sentTo": "We sent a 6-digit code to",
     "code": "Verification code",
@@ -701,22 +424,6 @@
     "confirm": "Confirm new email",
     "failure": "Could not start the email change.",
     "success": "Email changed. Please sign in again."
-  },
-  "githubIntegration": {
-    "title": "GitHub",
-    "description": "Connect your GitHub account so workspaces can import your private repositories and, later, send changes back as a branch and pull request.",
-    "consent": "GitHub will ask you to approve access to your repositories. Changes are never pushed to your main branch: they go to a new branch with a pull request you review.",
-    "connect": "Connect GitHub",
-    "connectedBadge": "Connected",
-    "signedInAs": "Connected as",
-    "disconnect": "Disconnect",
-    "loading": "Checking the connection...",
-    "notConfigured": "GitHub is not set up on this server yet. Ask the administrator to add the GitHub OAuth App settings.",
-    "statusFailed": "Could not read the GitHub status. Try again later.",
-    "connected": "GitHub connected.",
-    "disconnected": "GitHub disconnected.",
-    "denied": "GitHub access was not approved.",
-    "error": "Could not connect GitHub. Please try again."
   },
   "configDrawer": {
     "open": "Open theme settings",
@@ -1362,9 +1069,6 @@
       "need": {}
     }
   },
-  "workflowPage": {},
-  "helpCenterPage": {},
-  "chatsPage": {},
   "errors": {
     "error401": {},
     "error403": {},
@@ -1373,8 +1077,6 @@
     "error503": {},
     "generalError": {}
   },
-  "localRunnerApproval": {},
-  "comingSoon": {},
   "creditsPage": {
     "title": "Credits",
     "subtitle": "Credits pay for making and changing websites with AI.",

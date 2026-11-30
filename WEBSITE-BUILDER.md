@@ -860,7 +860,15 @@ routes. A test fails if one of them is put back on the user's group
 `/api/admin/agent-catalog` instead of `/api/agents`. The handlers still scope data to
 the signed-in admin; admin pages that manage skills, memory, combos and workspaces for
 everyone are still to be built.
-Kept for now by the owner's choice: Tasks and the GitHub integration in Settings.
+*Removed 2026-11-30 (owner):* none of those admin pages was ever built, so their code
+left: in the backend the routes of skills, memory, workspaces and their tools and code
+runs, the agent chat, the landing page generator, delegations, tool activities, model
+health, combos, the agent plan and the full audit log, the AI Tasks routes and the GitHub
+integration, with every function only they used (about 19,600 lines; the website
+builder's own model calls, workspace storage and site builds are untouched), and the
+Local Runner (`cmd/local-runner`); in the person's app the AI Tasks page, Integrations
+and the Desktop Runtime. Their database tables stay, with their data. Only the agent
+list (`/api/admin/agent-catalog`) is still served from `routes_admin_features.go`.
 *Changed 2026-11-24 (owner):* Integrations (GitHub, the Desktop Runtime) left the
 Settings menu; the page stays reachable by its address. Display and Notifications
 now do what they say: Display keeps the text size, the side menu and "reduce
@@ -870,7 +878,6 @@ deleted. A Websites page lists the live websites (and, on request, all of them) 
 publish, publish the newer version, rename, change address, take offline, delete and the
 gallery switch, and the builds in progress; this closes the gap of section 11, rule 8.
 
-Still proposed: a "Pesan masuk" view of form answers per site (section 17), and
-removing Tasks and the GitHub integration later. User routes for the removed
-features move under `/api/admin/...`; their tables stay.
+Done: the "Pesan" view of form answers per site (section 17), and removing Tasks and
+the GitHub integration (2026-11-30). The tables of removed features stay.
 
