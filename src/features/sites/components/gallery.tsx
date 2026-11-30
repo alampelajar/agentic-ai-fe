@@ -214,9 +214,10 @@ export function Gallery({ onCopy }: { onCopy: (site: ShowcaseSite) => void }) {
               ))}
             </div>
           ) : null}
-          <ul className='grid gap-4 sm:grid-cols-2 xl:grid-cols-3'>
+          <ul className='grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3'>
             {shown.map((site) => (
-              <li key={site.id}>
+              // min-w-0: a long name is cut short instead of widening the page on a phone.
+              <li key={site.id} className='min-w-0'>
                 <GalleryCard
                   site={site}
                   onView={() => setViewing(site)}
